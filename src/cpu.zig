@@ -1,6 +1,6 @@
 const std = @import("std");
 
-const PointerByteWidth = 4;
+const PointerByteWidth = @sizeOf(u32);
 
 registers: [32]u32 = @splat(0),
 pc: u32 = 0,
@@ -9,8 +9,7 @@ memory: [1 << 16]u8 = @splat(0),
 pub const Cpu = @This();
 
 pub fn fetch(self: *Cpu) u32 {
-    const source: [4]u8 = self.memory[self.pc..][0..PointerByteWidth].*;
-    const result: u32 = @bitCast(source);
+    const result = std.mem.readInt(u32, self.memory[self.pc..][0..4], .little);
     self.pc += PointerByteWidth;
     return result;
 }
