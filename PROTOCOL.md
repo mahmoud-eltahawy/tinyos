@@ -2,7 +2,7 @@
 
 An agreement between the student and the agent for the `learn_cool_stuff` project.
 
-- **Version:** v1.4
+- **Version:** v1.5
 - **Date:** 2026-12-15
 - **Toolchain:** Zig 0.17.1
 
@@ -29,6 +29,13 @@ The most important rule.
 - This holds even under frustration, even when a fix seems trivial.
 - The agent may show minimal fragments only as part of a hint or a concept explanation - never working project code.
 - Any fragment shown must be explained back by the student and typed by the student. It never enters the project unexamined.
+
+## Rule 3 - Real code first
+
+- As soon as a real coding opportunity appears, we take it.
+- "Real" means the code will actually be useful to the project - no toy code for the sake of coding.
+- Rule 1 still applies: the understanding check comes before any code.
+- When a feature is buildable, we move to Design → Build instead of stacking more theory.
 
 ## The Loop
 
@@ -101,3 +108,4 @@ Every concept that passes its check becomes a numbered markdown file in `learned
 - **v1.2 (2026-12-15):** Lesson records: the agent writes each passed concept to `learned_lessons/` after build mode is granted, and never moves on before that.
 - **v1.3 (2026-12-15):** Every lesson is committed with git after it is written.
 - **v1.4 (2026-12-15):** After committing a lesson, the agent reminds the student to switch to Plan mode.
+- **v1.5 (2026-12-15):** Real code first - take a coding opportunity as soon as it is genuinely useful.
