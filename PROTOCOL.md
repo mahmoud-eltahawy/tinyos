@@ -2,7 +2,7 @@
 
 An agreement between the student and the agent for the `learn_cool_stuff` project.
 
-- **Version:** v1.3
+- **Version:** v1.4
 - **Date:** 2026-12-15
 - **Toolchain:** Zig 0.17.1
 
@@ -77,6 +77,7 @@ Every concept that passes its check becomes a numbered markdown file in `learned
 - After a concept check passes, the agent **asks for build mode**.
 - Once build mode is granted, the agent writes the lesson file under its number.
 - After writing a lesson, the agent **commits it with git**.
+- After committing, the agent **reminds the student to switch to Plan mode**.
 - **We never move to the next concept before the lesson file is written and committed.**
 
 ## Meta
@@ -99,3 +100,4 @@ Every concept that passes its check becomes a numbered markdown file in `learned
 - **v1.1 (2026-12-15):** One concept per prompt.
 - **v1.2 (2026-12-15):** Lesson records: the agent writes each passed concept to `learned_lessons/` after build mode is granted, and never moves on before that.
 - **v1.3 (2026-12-15):** Every lesson is committed with git after it is written.
+- **v1.4 (2026-12-15):** After committing a lesson, the agent reminds the student to switch to Plan mode.
