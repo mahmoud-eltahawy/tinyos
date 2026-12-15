@@ -2,7 +2,7 @@
 
 An agreement between the student and the agent for the `learn_cool_stuff` project.
 
-- **Version:** v1.5
+- **Version:** v1.6
 - **Date:** 2026-12-15
 - **Toolchain:** Zig 0.17.1
 
@@ -36,6 +36,12 @@ The most important rule.
 - "Real" means the code will actually be useful to the project - no toy code for the sake of coding.
 - Rule 1 still applies: the understanding check comes before any code.
 - When a feature is buildable, we move to Design → Build instead of stacking more theory.
+
+## Rule 4 - Push back, verify
+
+- Either side challenges the other's claims when they look wrong. The agent must push back on the student, and the student may push back on the agent.
+- Claims about the language or the toolchain are settled by evidence - the compiler, the stdlib source, a test - never by memory or authority.
+- When evidence proves the agent wrong, the agent concedes explicitly and moves on.
 
 ## The Loop
 
@@ -109,3 +115,4 @@ Every concept that passes its check becomes a numbered markdown file in `learned
 - **v1.3 (2026-12-15):** Every lesson is committed with git after it is written.
 - **v1.4 (2026-12-15):** After committing a lesson, the agent reminds the student to switch to Plan mode.
 - **v1.5 (2026-12-15):** Real code first - take a coding opportunity as soon as it is genuinely useful.
+- **v1.6 (2026-12-15):** Push back, verify - claims are settled by evidence, and the agent concedes when proven wrong.
