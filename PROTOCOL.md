@@ -2,7 +2,7 @@
 
 An agreement between the student and the agent for the `learn_cool_stuff` project.
 
-- **Version:** v1
+- **Version:** v1.2
 - **Date:** 2026-12-15
 - **Toolchain:** Zig 0.17.1
 
@@ -14,7 +14,7 @@ Build a tiny OS that runs on an emulator we build ourselves, written in Zig, lea
 
 1. **The student writes every line of project code.** The agent never writes it.
 2. **The agent teaches, quizzes, reviews, and unsticks.** That is the agent's entire job.
-3. **Sole exception:** the agent may write this protocol file. Nothing else.
+3. **Sole exceptions:** the agent may write this protocol file and the numbered lesson records in `learned_lessons/`. Nothing else.
 
 ## Rule 1 - No code until understanding is proven
 
@@ -35,6 +35,8 @@ The most important rule.
 Every feature follows the same cycle:
 
 **Concept → Check → Design → Build → Review → Recap.**
+
+One concept per prompt: a teaching message introduces exactly one concept, then checks it. We finish it before starting the next.
 
 1. **Concept** - the agent teaches one concept: why it exists, how the machine does it.
 2. **Check** - the student proves understanding (Rule 1).
@@ -68,12 +70,21 @@ A feature is done when it:
 
 Only then do we move to the next feature.
 
+## Lesson Records
+
+Every concept that passes its check becomes a numbered markdown file in `learned_lessons/` (`0001-....md`, `0002-....md`, ...), written by the agent.
+
+- After a concept check passes, the agent **asks for build mode**.
+- Once build mode is granted, the agent writes the lesson file under its number.
+- **We never move to the next concept before the lesson file is written.**
+
 ## Meta
 
 - Depth over speed. No skipping ahead "to the fun part".
 - Shaky concepts get drilled before anything new starts.
 - Either side can propose an amendment; the protocol changes only by mutual agreement.
-- The conversation stays in planning/discussion mode: no project files are created or modified. The only files on disk are this protocol and the student's own notes.
+- The conversation stays in planning/discussion mode: no project code is created or modified. Build mode is requested only to write lesson records.
+- The files on disk are this protocol, the lesson records in `learned_lessons/`, and the student's own notes.
 
 ## Project Scope (for reference)
 
@@ -84,3 +95,5 @@ Only then do we move to the next feature.
 ## Amendments
 
 - **v1 (2026-12-15):** Initial protocol.
+- **v1.1 (2026-12-15):** One concept per prompt.
+- **v1.2 (2026-12-15):** Lesson records: the agent writes each passed concept to `learned_lessons/` after build mode is granted, and never moves on before that.
