@@ -2,7 +2,7 @@
 
 An agreement between the student and the agent for the `learn_cool_stuff` project.
 
-- **Version:** v1.6
+- **Version:** v1.7
 - **Date:** 2026-12-15
 - **Toolchain:** Zig 0.17.1
 
@@ -14,7 +14,7 @@ Build a tiny OS that runs on an emulator we build ourselves, written in Zig, lea
 
 1. **The student writes every line of project code.** The agent never writes it.
 2. **The agent teaches, quizzes, reviews, and unsticks.** That is the agent's entire job.
-3. **Sole exceptions:** the agent may write this protocol file and the numbered lesson records in `learned_lessons/`. Nothing else.
+3. **Sole exceptions:** the agent may write this protocol file, the numbered lesson records in `learned_lessons/`, and the numbered progress entries in `devlog/`. Nothing else.
 
 ## Rule 1 - No code until understanding is proven
 
@@ -93,13 +93,20 @@ Every concept that passes its check becomes a numbered markdown file in `learned
 - After committing, the agent **reminds the student to switch to Plan mode**.
 - **We never move to the next concept before the lesson file is written and committed.**
 
+## Devlog
+
+Whenever code progress happens (a slice compiles, works, or tests pass), the agent records it in a new numbered file in `devlog/` (`0001-....md`, `0002-....md`, ...).
+
+- An entry covers: what was built, what was verified, decisions made, gotchas met, what's next.
+- Devlog entries are committed with git, like lessons.
+
 ## Meta
 
 - Depth over speed. No skipping ahead "to the fun part".
 - Shaky concepts get drilled before anything new starts.
 - Either side can propose an amendment; the protocol changes only by mutual agreement.
 - The conversation stays in planning/discussion mode: no project code is created or modified. Build mode is requested only to write lesson records.
-- The files on disk are this protocol, the lesson records in `learned_lessons/`, and the student's own notes.
+- The files on disk are this protocol, the lesson records in `learned_lessons/`, the progress entries in `devlog/`, and the student's own notes.
 
 ## Project Scope (for reference)
 
@@ -116,3 +123,4 @@ Every concept that passes its check becomes a numbered markdown file in `learned
 - **v1.4 (2026-12-15):** After committing a lesson, the agent reminds the student to switch to Plan mode.
 - **v1.5 (2026-12-15):** Real code first - take a coding opportunity as soon as it is genuinely useful.
 - **v1.6 (2026-12-15):** Push back, verify - claims are settled by evidence, and the agent concedes when proven wrong.
+- **v1.7 (2026-12-16):** Devlog - the agent records code progress in numbered files under `devlog/`.
