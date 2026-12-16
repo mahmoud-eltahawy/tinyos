@@ -1,6 +1,7 @@
-const expectEqual = @import("std").testing.expectEqual;
-const codes = @import("code.zig");
+const std = @import("std");
+const expectEqual = std.testing.expectEqual;
 
+const codes = @import("code.zig");
 const Cpu = @import("cpu.zig");
 
 pub const I = packed struct(u32) {
@@ -28,11 +29,18 @@ pub const R = packed struct(u32) {
     funct7: u7,
 
     pub fn execute(format: R, cpu: *Cpu) void {
-        if (format.opcode != .AluRegister) {
-            // now we handle add opcode only
-            unreachable;
+        switch (format.opcode) {
+            .AluRegister => {
+                execute_alu_register(format, cpu);
+            },
+            else => unreachable,
         }
-        if (format.funct3 != 0) {
+    }
+    pub fn execute_alu_register(format: R, cpu: *Cpu) void {
+        const Funct3 = codes.getFunct3(.AluRegister);
+        const funct3: Funct3 = @bitCast(format.funct3);
+
+        if (funct3 != .AddOrSub) {
             // now we handle add opcode only
             unreachable;
         }
@@ -52,16 +60,30 @@ pub const R = packed struct(u32) {
     }
 };
 
-pub fn frominstrution(comptime f: type, fields: u32) f {
+pub fn from_instrution(comptime f: type, fields: u32) f {
     const result: f = @bitCast(fields);
     return result;
 }
 
-test frominstrution {
-    const format = frominstrution(I, 0x00500093);
-    try expectEqual(codes.OpCode.AluImmediate, format.opcode);
-    try expectEqual(1, format.rd);
-    try expectEqual(0, format.funct3);
-    try expectEqual(0, format.rs1);
-    try expectEqual(5, format.imm);
+pub fn into_instrution(fields: anytype) u32 {
+    const result: u32 = @bitCast(fields);
+    return result;
+}
+
+test "from instrution and into it" {
+    const expected: I = .{
+        .opcode = .AluImmediate,
+        .rd = 1,
+        .funct3 = 0,
+        .rs1 = 0,
+        .imm = 5,
+    };
+    {
+        const format = from_instrution(I, 0x00500093);
+        try expectEqual(expected, format);
+    }
+    {
+        const format = into_instrution(expected);
+        try expectEqual(0x00500093, format);
+    }
 }

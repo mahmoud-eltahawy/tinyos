@@ -37,13 +37,13 @@ test "I format execute" {
     std.mem.writeInt(u32, cpu.memory[4..8], 0xFFF00093, .little);
 
     {
-        const format = formats.frominstrution(formats.I, cpu.fetch());
+        const format = formats.from_instrution(formats.I, cpu.fetch());
         cpu.execute(format);
         try std.testing.expectEqual(5, cpu.registers[format.rd]);
     }
 
     {
-        const format = formats.frominstrution(formats.I, cpu.fetch());
+        const format = formats.from_instrution(formats.I, cpu.fetch());
         cpu.execute(format);
         try std.testing.expectEqual(0xFFFFFFFF, cpu.registers[format.rd]);
     }
