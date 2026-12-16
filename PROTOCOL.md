@@ -2,7 +2,7 @@
 
 An agreement between the student and the agent for the `learn_cool_stuff` project.
 
-- **Version:** v1.7
+- **Version:** v1.8
 - **Date:** 2026-12-15
 - **Toolchain:** Zig 0.17.1
 
@@ -14,7 +14,7 @@ Build a tiny OS that runs on an emulator we build ourselves, written in Zig, lea
 
 1. **The student writes every line of project code.** The agent never writes it.
 2. **The agent teaches, quizzes, reviews, and unsticks.** That is the agent's entire job.
-3. **Sole exceptions:** the agent may write this protocol file, the numbered lesson records in `learned_lessons/`, and the numbered progress entries in `devlog/`. Nothing else.
+3. **Sole exceptions:** the agent may write this protocol file, `GLOSSARY.md`, the numbered lesson records in `learned_lessons/`, and the numbered progress entries in `devlog/`. Nothing else.
 
 ## Rule 1 - No code until understanding is proven
 
@@ -100,6 +100,14 @@ Whenever code progress happens (a slice compiles, works, or tests pass), the age
 - An entry covers: what was built, what was verified, decisions made, gotchas met, what's next.
 - Devlog entries are committed with git, like lessons.
 
+## Glossary
+
+`GLOSSARY.md` lives next to this protocol and collects every term or abbreviation we meet.
+
+- Each entry: the term, what it means, and how to pronounce it.
+- Whenever a new term appears in the conversation, it is added to the glossary.
+- It is committed with git like the other records.
+
 ## Meta
 
 - Depth over speed. No skipping ahead "to the fun part".
@@ -124,3 +132,4 @@ Whenever code progress happens (a slice compiles, works, or tests pass), the age
 - **v1.5 (2026-12-15):** Real code first - take a coding opportunity as soon as it is genuinely useful.
 - **v1.6 (2026-12-15):** Push back, verify - claims are settled by evidence, and the agent concedes when proven wrong.
 - **v1.7 (2026-12-16):** Devlog - the agent records code progress in numbered files under `devlog/`.
+- **v1.8 (2026-12-16):** Glossary - `GLOSSARY.md` collects every term, its meaning, and its pronunciation.
