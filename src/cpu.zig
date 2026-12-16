@@ -32,7 +32,6 @@ test fetch {
 }
 
 test execute {
-    const fields = @import("decoded_fields.zig");
     const formats = @import("format_view.zig");
 
     var cpu: Cpu = .{};
@@ -45,9 +44,9 @@ test execute {
     cpu.memory[6] = 0xF0;
     cpu.memory[7] = 0xFF;
 
-    cpu.execute(formats.fromFields(formats.I, fields.decode(cpu.fetch())));
+    cpu.execute(formats.frominstrution(formats.I, cpu.fetch()));
     try std.testing.expectEqual(5, cpu.registers[1]);
 
-    cpu.execute(formats.fromFields(formats.I, fields.decode(cpu.fetch())));
+    cpu.execute(formats.frominstrution(formats.I, cpu.fetch()));
     try std.testing.expectEqual(0xFFFFFFFF, cpu.registers[1]);
 }
