@@ -4,7 +4,7 @@ const expectEqual = std.testing.expectEqual;
 const codes = @import("code.zig");
 const Cpu = @import("cpu.zig");
 
-const Format = packed struct(u32) {
+pub const Format = packed struct(u32) {
     opcode: codes.OpCode,
     _: u25,
 
@@ -55,6 +55,9 @@ const Format = packed struct(u32) {
     }
 };
 
+///  format │ 31..20                │ 19..15 │ 14..12 │ 11..7 │ 6
+/// ────────┼───────────────────────┼────────┼────────┼───────┼───
+///  I      │ imm[11:0] (31..20)    │ rs1    │ funct3 │ rd    │ o
 const I = packed struct(u32) {
     opcode: codes.OpCode,
     rd: u5,
@@ -71,6 +74,9 @@ const I = packed struct(u32) {
     }
 };
 
+///  format │ 31..25 │ 24..20 │ 19..15 │ 14..12 │ 11..7       │ 6
+/// ────────┼────────┼────────┼────────┼────────┼─────────────┼──
+///  R      │ funct7 │ rs2    │ rs1    │ funct3 │ rd          │ o
 const R = packed struct(u32) {
     opcode: codes.OpCode,
     rd: u5,
@@ -87,7 +93,7 @@ const R = packed struct(u32) {
             else => unreachable,
         }
     }
-    pub fn execute_alu_register(format: R, cpu: *Cpu) void {
+    fn execute_alu_register(format: R, cpu: *Cpu) void {
         const Funct3 = codes.getFunct3(.AluRegister);
         const funct3: Funct3 = @bitCast(format.funct3);
 
@@ -111,29 +117,49 @@ const R = packed struct(u32) {
     }
 };
 
+///  format │ 31..12                │ 11..7 │ 6
+/// ────────┼───────────────────────┼────────
+///  J      │ imm[20|10:1|11|19:12] │ rd    │ o
 const J = packed struct(u32) {
     opcode: codes.OpCode,
     rd: u5,
-    //FIX
-    _: u20,
+    imm: u20,
     fn execute(_: J, _: *Cpu) void {}
 };
+
+/// format │ 31..12      │ 11..7 │ 6
+/// ───────┼─────────────┼───────┼──
+/// U      │ imm[31:12]  │ rd    │ o
 const U = packed struct(u32) {
     opcode: codes.OpCode,
     rd: u5,
-    //FIX
-    _: u20,
+    imm: u20,
     fn execute(_: U, _: *Cpu) void {}
 };
 
+/// format │ 31..25     │ 24..20 │ 19..15 │ 14..12 │ 11..7       │ 6
+/// ───────┼────────────┼────────┼────────┼────────┼─────────────┼──
+/// S      │ imm[11:5]  │ rs2    │ rs1    │ funct3 │ imm[4:0]    │ o
 const S = packed struct(u32) {
-    //FIX
-    _: u32,
+    opcode: codes.OpCode,
+    imm1: u5,
+    funct3: u3,
+    rs1: u5,
+    rs2: u5,
+    imm2: u7,
     fn execute(_: S, _: *Cpu) void {}
 };
+
+/// format │ 31..25       │ 24..20 │ 19..15 │ 14..12 │ 11..7       │ 6
+/// ───────┼──────────────┼────────┼────────┼────────┼─────────────┼──
+/// B      │ imm[12|10:5] │ rs2    │ rs1    │ funct3 │ imm[4:1|11] │ o
 const B = packed struct(u32) {
-    //FIX
-    _: u32,
+    opcode: codes.OpCode,
+    imm1: u5,
+    funct3: u3,
+    rs1: u5,
+    rs2: u5,
+    imm2: u7,
     fn execute(_: B, _: *Cpu) void {}
 };
 
