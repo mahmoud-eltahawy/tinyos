@@ -1,5 +1,8 @@
 const expectEqual = @import("std").testing.expectEqual;
 const decoded = @import("decoded_fields.zig");
+
+const Cpu = @import("cpu.zig");
+
 const Fields = decoded.Fields;
 
 /// | I | imm[11:0] (31..20) | | rs1 | funct3 | rd | opcode |
@@ -9,9 +12,17 @@ const IFormat = packed struct(u32) {
     funct3: u3,
     rs1: u5,
     imm: u12,
+
+    pub fn execute(format: IFormat, cpu: *Cpu) void {
+        const immi12: i12 = @bitCast(format.imm);
+        const immi32: i32 = immi12;
+        const immu32: u32 = @bitCast(immi32);
+        const result = cpu.registers[format.rs1] +% immu32;
+        cpu.registers[format.rd] = result;
+    }
 };
 
-fn fromFields(fields: Fields) IFormat {
+pub fn fromFields(fields: Fields) IFormat {
     return @bitCast(fields);
 }
 

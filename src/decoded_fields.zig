@@ -1,6 +1,4 @@
 const expectEqual = @import("std").testing.expectEqual;
-const builtin = @import("builtin");
-const endian = builtin.cpu.arch.endian();
 
 pub const Fields = packed struct(u32) {
     from0to6: u7,
