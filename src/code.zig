@@ -78,8 +78,8 @@ pub const Funct3AluImmediate = enum(u3) {
     Slti = 0b010,
     Sltiu = 0b011,
     Xori = 0b100,
-    /// (f7 = 0) => `srai`
-    /// (f7 = `0x20`) => `srli`
+    /// (f7 = 0) => `srli`
+    /// (f7 = `0x20`) => `srai`
     SrliOrSrai = 0b101,
     Ori = 0b110,
     Andi = 0b111,
@@ -125,6 +125,4 @@ pub const Funct3Store = enum(u3) {
     Sw = 0b010,
 };
 
-/// ## funct3 / funct7 for `0x73` System `
-///  (`ecall`, `ebreak`, CSR ops)
 pub const Funct3System = enum(u3) { ECall, EBreak, CSROps };

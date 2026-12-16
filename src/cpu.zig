@@ -14,6 +14,12 @@ pub fn fetch(self: *Cpu) u32 {
     return result;
 }
 
+pub fn update_rd_register(self: *Cpu, rd: u5, value: u32) void {
+    if (rd != 0) {
+        self.registers[rd] = value;
+    }
+}
+
 test fetch {
     var cpu: Cpu = .{};
     std.mem.writeInt(u32, cpu.memory[0..4], 0x12345678, .little);
