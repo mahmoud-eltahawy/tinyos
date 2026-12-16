@@ -9,7 +9,7 @@ memory: [1 << 16]u8 = @splat(0),
 pub const Cpu = @This();
 
 pub fn fetch(self: *Cpu) u32 {
-    const result = std.mem.readInt(u32, self.memory[self.pc..][0..4], .little);
+    const result = std.mem.readInt(u32, self.memory[self.pc..][0..PointerByteWidth], .little);
     self.pc += PointerByteWidth;
     return result;
 }

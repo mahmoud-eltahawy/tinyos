@@ -2,29 +2,14 @@ const expectEqual = @import("std").testing.expectEqual;
 const builtin = @import("builtin");
 const endian = builtin.cpu.arch.endian();
 
-fn FieldType() type {
-    if (endian == .little) {
-        return packed struct(u32) {
-            from0to6: u7,
-            from7to11: u5,
-            from12to14: u3,
-            from15to19: u5,
-            from20to24: u5,
-            from25to31: u7,
-        };
-    } else {
-        return packed struct(u32) {
-            from25to31: u7,
-            from20to24: u5,
-            from15to19: u5,
-            from12to14: u3,
-            from7to11: u5,
-            from0to6: u7,
-        };
-    }
-}
-
-pub const Fields = FieldType();
+pub const Fields = packed struct(u32) {
+    from0to6: u7,
+    from7to11: u5,
+    from12to14: u3,
+    from15to19: u5,
+    from20to24: u5,
+    from25to31: u7,
+};
 
 pub fn decode(word: u32) Fields {
     return @bitCast(word);
