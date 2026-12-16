@@ -45,9 +45,9 @@ test execute {
     cpu.memory[6] = 0xF0;
     cpu.memory[7] = 0xFF;
 
-    cpu.execute(formats.fromFields(fields.decode(cpu.fetch())));
+    cpu.execute(formats.fromFields(formats.I, fields.decode(cpu.fetch())));
     try std.testing.expectEqual(5, cpu.registers[1]);
 
-    cpu.execute(formats.fromFields(fields.decode(cpu.fetch())));
+    cpu.execute(formats.fromFields(formats.I, fields.decode(cpu.fetch())));
     try std.testing.expectEqual(0xFFFFFFFF, cpu.registers[1]);
 }
