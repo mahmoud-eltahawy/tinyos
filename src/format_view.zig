@@ -12,10 +12,30 @@ const Format = packed struct(u32) {
         switch (self.opcode) {
             .AluImmediate, .System, .Loads, .Jalr => {
                 const format: I = @bitCast(self);
+                if (format.rd == 0) {
+                    return;
+                }
                 format.execute(cpu);
             },
             .AluRegister => {
                 const format: R = @bitCast(self);
+                if (format.rd == 0) {
+                    return;
+                }
+                format.execute(cpu);
+            },
+            .Jal => {
+                const format: J = @bitCast(self);
+                if (format.rd == 0) {
+                    return;
+                }
+                format.execute(cpu);
+            },
+            .Auipc, .Lui => {
+                const format: U = @bitCast(self);
+                if (format.rd == 0) {
+                    return;
+                }
                 format.execute(cpu);
             },
             .Stores => {
@@ -24,14 +44,6 @@ const Format = packed struct(u32) {
             },
             .Branches => {
                 const format: B = @bitCast(self);
-                format.execute(cpu);
-            },
-            .Jal => {
-                const format: J = @bitCast(self);
-                format.execute(cpu);
-            },
-            .Auipc, .Lui => {
-                const format: U = @bitCast(self);
                 format.execute(cpu);
             },
         }
@@ -99,6 +111,21 @@ const R = packed struct(u32) {
     }
 };
 
+const J = packed struct(u32) {
+    opcode: codes.OpCode,
+    rd: u5,
+    //FIX
+    _: u20,
+    fn execute(_: J, _: *Cpu) void {}
+};
+const U = packed struct(u32) {
+    opcode: codes.OpCode,
+    rd: u5,
+    //FIX
+    _: u20,
+    fn execute(_: U, _: *Cpu) void {}
+};
+
 const S = packed struct(u32) {
     //FIX
     _: u32,
@@ -108,16 +135,6 @@ const B = packed struct(u32) {
     //FIX
     _: u32,
     fn execute(_: B, _: *Cpu) void {}
-};
-const J = packed struct(u32) {
-    //FIX
-    _: u32,
-    fn execute(_: J, _: *Cpu) void {}
-};
-const U = packed struct(u32) {
-    //FIX
-    _: u32,
-    fn execute(_: U, _: *Cpu) void {}
 };
 
 fn into_instrution(fields: anytype) u32 {
