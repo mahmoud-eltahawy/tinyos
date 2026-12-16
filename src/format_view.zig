@@ -1,10 +1,10 @@
 const expectEqual = @import("std").testing.expectEqual;
+const codes = @import("code.zig");
 
 const Cpu = @import("cpu.zig");
 
-/// | I | imm[11:0] (31..20) | | rs1 | funct3 | rd | opcode |
 pub const I = packed struct(u32) {
-    opcode: u7,
+    opcode: codes.OpCode,
     rd: u5,
     funct3: u3,
     rs1: u5,
@@ -19,9 +19,8 @@ pub const I = packed struct(u32) {
     }
 };
 
-// opcode u7 | rd u5 | funct3 u3 | rs1 u5 | rs2 u5 | funct7 u7
 pub const R = packed struct(u32) {
-    opcode: u7,
+    opcode: codes.OpCode,
     rd: u5,
     funct3: u3,
     rs1: u5,
@@ -29,13 +28,13 @@ pub const R = packed struct(u32) {
     funct7: u7,
 
     pub fn execute(format: R, cpu: *Cpu) void {
-        if (format.opcode != 0x33) {
+        if (format.opcode != .AluRegister) {
             // now we handle add opcode only
-            return;
+            unreachable;
         }
         if (format.funct3 != 0) {
             // now we handle add opcode only
-            return;
+            unreachable;
         }
         const rsv1 = cpu.registers[format.rs1];
         const rsv2 = cpu.registers[format.rs2];
@@ -60,7 +59,7 @@ pub fn frominstrution(comptime f: type, fields: u32) f {
 
 test frominstrution {
     const format = frominstrution(I, 0x00500093);
-    try expectEqual(0x13, format.opcode);
+    try expectEqual(codes.OpCode.AluImmediate, format.opcode);
     try expectEqual(1, format.rd);
     try expectEqual(0, format.funct3);
     try expectEqual(0, format.rs1);
