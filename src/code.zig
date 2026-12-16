@@ -31,7 +31,8 @@ pub fn getFunct3(comptime op: OpCode) type {
         .AluImmediate => Funct3AluImmediate,
         .AluRegister => Funct3AluRegister,
         .System => Funct3System,
-        else => OpCode,
+        //TODO : idw what to do in this case yet.
+        else => unreachable,
     };
 }
 
