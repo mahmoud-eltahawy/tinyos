@@ -8,43 +8,43 @@ pub const Format = packed struct(u32) {
     opcode: codes.OpCode,
     _: u25,
 
-    pub fn execute(self: Format, cpu: *Cpu) void {
+    pub fn execute(self: Format, cpu: *Cpu) i32 {
         switch (self.opcode) {
             .AluImmediate => {
                 const format: I = @bitCast(self);
-                format.execute_alu_immediate(cpu);
+                return format.execute_alu_immediate(cpu);
             },
             .System => {
                 const format: I = @bitCast(self);
-                format.execute_system(cpu);
+                return format.execute_system(cpu);
             },
             .Loads => {
                 const format: I = @bitCast(self);
-                format.execute_loads(cpu);
+                return format.execute_loads(cpu);
             },
             .Jalr => {
                 const format: I = @bitCast(self);
-                format.execute_jalr(cpu);
+                return format.execute_jalr(cpu);
             },
             .AluRegister => {
                 const format: R = @bitCast(self);
-                format.execute(cpu);
+                return format.execute(cpu);
             },
             .Jal => {
                 const format: J = @bitCast(self);
-                format.execute(cpu);
+                return format.execute(cpu);
             },
             .Auipc, .Lui => {
                 const format: U = @bitCast(self);
-                format.execute(cpu);
+                return format.execute(cpu);
             },
             .Stores => {
                 const format: S = @bitCast(self);
-                format.execute(cpu);
+                return format.execute(cpu);
             },
             .Branches => {
                 const format: B = @bitCast(self);
-                format.execute(cpu);
+                return format.execute(cpu);
             },
         }
     }
@@ -58,14 +58,14 @@ pub const Format = packed struct(u32) {
 ///  format │ 31..20                │ 19..15 │ 14..12 │ 11..7 │ 6
 /// ────────┼───────────────────────┼────────┼────────┼───────┼───
 ///  I      │ imm[11:0] (31..20)    │ rs1    │ funct3 │ rd    │ o
-const I = packed struct(u32) {
+pub const I = packed struct(u32) {
     opcode: codes.OpCode,
     rd: u5,
     funct3: u3,
     rs1: u5,
     imm: u12,
 
-    fn execute_alu_immediate(format: I, cpu: *Cpu) void {
+    fn execute_alu_immediate(format: I, cpu: *Cpu) i32 {
         const Funct3 = codes.getFunct3(.AluImmediate);
         const funct3: Funct3 = @bitCast(format.funct3);
 
@@ -79,14 +79,15 @@ const I = packed struct(u32) {
             },
             else => unreachable,
         }
+        return 4;
     }
-    fn execute_system(_: I, _: *Cpu) void {
+    fn execute_system(_: I, _: *Cpu) i32 {
         unreachable;
     }
-    fn execute_loads(_: I, _: *Cpu) void {
+    fn execute_loads(_: I, _: *Cpu) i32 {
         unreachable;
     }
-    fn execute_jalr(_: I, _: *Cpu) void {
+    fn execute_jalr(_: I, _: *Cpu) i32 {
         unreachable;
     }
 };
@@ -102,7 +103,7 @@ const R = packed struct(u32) {
     rs2: u5,
     funct7: u7,
 
-    fn execute(format: R, cpu: *Cpu) void {
+    fn execute(format: R, cpu: *Cpu) i32 {
         const Funct3 = codes.getFunct3(.AluRegister);
         const funct3: Funct3 = @bitCast(format.funct3);
 
@@ -123,6 +124,7 @@ const R = packed struct(u32) {
             },
             else => unreachable,
         }
+        return 4;
     }
 };
 
@@ -133,7 +135,7 @@ const J = packed struct(u32) {
     opcode: codes.OpCode,
     rd: u5,
     imm: u20,
-    fn execute(_: J, _: *Cpu) void {
+    fn execute(_: J, _: *Cpu) i32 {
         unreachable;
     }
 };
@@ -145,7 +147,7 @@ const U = packed struct(u32) {
     opcode: codes.OpCode,
     rd: u5,
     imm: u20,
-    fn execute(_: U, _: *Cpu) void {
+    fn execute(_: U, _: *Cpu) i32 {
         unreachable;
     }
 };
@@ -160,7 +162,7 @@ const S = packed struct(u32) {
     rs1: u5,
     rs2: u5,
     imm2: u7,
-    fn execute(_: S, _: *Cpu) void {
+    fn execute(_: S, _: *Cpu) i32 {
         unreachable;
     }
 };
@@ -175,7 +177,7 @@ const B = packed struct(u32) {
     rs1: u5,
     rs2: u5,
     imm2: u7,
-    fn execute(_: B, _: *Cpu) void {
+    fn execute(_: B, _: *Cpu) i32 {
         unreachable;
     }
 };
@@ -205,20 +207,20 @@ test "from instruction and into it" {
 }
 
 test "I format execute" {
-    var cpu: Cpu = .{};
-    std.mem.writeInt(u32, cpu.memory[0..4], 0x00500093, .little);
-    std.mem.writeInt(u32, cpu.memory[4..8], 0xFFF00093, .little);
-
     {
+        var cpu: Cpu = .{};
+        std.mem.writeInt(u32, cpu.memory[0..4], 0x00500093, .little);
         const fmt = Format.from_instruction(cpu.fetch());
-        fmt.execute(&cpu);
+        _ = fmt.execute(&cpu);
         const f: I = @bitCast(fmt);
         try std.testing.expectEqual(5, cpu.registers[f.rd]);
     }
 
     {
+        var cpu: Cpu = .{};
+        std.mem.writeInt(u32, cpu.memory[0..4], 0xFFF00093, .little);
         const format: Format = .from_instruction(cpu.fetch());
-        format.execute(&cpu);
+        _ = format.execute(&cpu);
         const fmt: I = @bitCast(format);
         try std.testing.expectEqual(0xFFFFFFFF, cpu.registers[fmt.rd]);
     }
@@ -246,7 +248,7 @@ test "r format execute" {
 
         try std.testing.expectEqual(format, fmt);
 
-        cpu_format.execute(&cpu);
+        _ = cpu_format.execute(&cpu);
         try std.testing.expectEqual(3, cpu.registers[format.rd]);
     }
 }
